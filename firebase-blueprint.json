@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "VoiceClip": {
+      "title": "VoiceClip",
+      "description": "Public educational voice narration audio clip recorded by the game owner/teacher for İzci Pati so all visitors hear the same voice across devices. Contains no personal identifiable information.",
+      "type": "object",
+      "properties": {
+        "clipKey": {
+          "type": "string",
+          "description": "Identifier matching a game voice script line.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mimeType": {
+          "type": "string",
+          "description": "Audio MIME type (e.g. audio/webm, audio/mp4, audio/mpeg).",
+          "minLength": 6,
+          "maxLength": 80,
+          "pattern": "^audio\\/[a-zA-Z0-9.+\\-; =]+$"
+        },
+        "audioBase64": {
+          "type": "string",
+          "description": "Base64-encoded compressed speech audio clip (<= 700000 chars).",
+          "minLength": 100,
+          "maxLength": 700000
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Marks the clip as published for all game visitors."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the teacher/admin who uploaded the clip.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the clip was first saved."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the clip was last updated."
+        }
+      },
+      "required": ["clipKey", "mimeType", "audioBase64", "isPublished", "ownerId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/voiceClips/{clipKey}": {
+      "schema": { "$ref": "#/entities/VoiceClip" },
+      "description": "Shared published voice narration clips for all İzci Pati game visitors; writable only by verified admin."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "İzci Pati: Dijital Ayak İzi",
+  "description": "5-6 yaş çocukları için sesli sorular, hikâyeler ve etkileşimli etkinliklerle dijital ayak izi farkındalık oyunu.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
